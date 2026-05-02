@@ -1,0 +1,37 @@
+@model CarRentalSystem.Models.Car
+@{ ViewData["Title"] = "Thêm xe mới"; }
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3">
+        <h5 class="mb-0 fw-bold">Nhập thông tin xe</h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Tên xe</label>
+                    <input asp-for="Name" class="form-control" placeholder="Ví dụ: Mercedes C200" required />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Giá thuê (VNĐ/Ngày)</label>
+                    <input asp-for="PricePerDay" type="number" class="form-control" required />
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">Đường dẫn ảnh (URL)</label>
+                    <input asp-for="ImageUrl" class="form-control" placeholder="/images/car-1.jpg" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="form-check form-switch mt-4">
+                        <input asp-for="IsAvailable" class="form-check-input" type="checkbox" checked>
+                        <label class="form-check-label">Sẵn sàng cho thuê</label>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary px-4" style="background-color: #01d28e; border:none;">Lưu lại</button>
+                <a asp-action="Index" class="btn btn-light px-4">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>

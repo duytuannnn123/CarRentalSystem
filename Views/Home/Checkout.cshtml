@@ -1,0 +1,81 @@
+@{ {
+    ViewData["Title"] = "Xác nhận đặt xe";
+}}
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('/images/bg_3.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <h1 class="mb-3 bread">Xác Nhận Đặt Xe</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section bg-light">
+    <div class="container">
+        <div class="row">
+            @* Cột bên trái: Thông tin khách hàng *@
+            <div class="col-md-8">
+                <form action="#" class="bg-white p-5 contact-form">
+                    <h3 class="h5 mb-4">Thông tin người thuê xe</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Họ và tên</label>
+                                <input type="text" class="form-control" placeholder="Nhập họ tên">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Số điện thoại</label>
+                                <input type="text" class="form-control" placeholder="Nhập số điện thoại">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Địa chỉ nhận xe tại Vinh</label>
+                        <input type="text" class="form-control" placeholder="Ví dụ: 104 Trương Văn Lĩnh">
+                    </div>
+                    <div class="form-group">
+                        <label>Ghi chú thêm</label>
+                        <textarea name="" id="" cols="30" rows="4" class="form-control" placeholder="Yêu cầu đặc biệt..."></textarea>
+                    </div>
+                </form>
+            </div>
+
+            @* Cột bên phải: Tóm tắt đơn hàng *@
+            <div class="col-md-4">
+                <div class="bg-white p-4">
+                    <h3 class="h5 mb-4">Tóm tắt yêu cầu</h3>
+                    <div class="d-flex mb-3">
+                        <img src="/images/car-1.jpg" alt="" class="img-fluid w-50 rounded">
+                        <div class="pl-3">
+                            <strong>Mercedes Grand Sedan</strong>
+                            <p class="small text-muted">Tự động | 5 Chỗ</p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <span>Đơn giá:</span>
+                        <span>1.200.000đ / ngày</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Số ngày thuê:</span>
+                        <span>3 ngày</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <span class="h5">Tổng cộng:</span>
+                        <span class="h5 text-primary">3.600.000đ</span>
+                    </div>
+                    <button class="btn btn-secondary py-3 px-4 w-100 mt-3">XÁC NHẬN ĐẶT XE</button>
+                    <p class="text-center mt-3 small text-muted">
+                        <i class="ion-ios-lock"></i> Thanh toán an toàn & bảo mật
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

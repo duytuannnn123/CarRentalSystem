@@ -1,0 +1,86 @@
+@{ {
+    ViewData["Title"] = "Bảng giá thuê xe";
+}}
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('/images/bg_3.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span> 
+                    <span>Bảng giá <i class="ion-ios-arrow-forward"></i></span>
+                </p>
+                <h1 class="mb-3 bread">Bảng giá dịch vụ</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-cart">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 ftco-animate">
+                <div class="car-list">
+                    <table class="table">
+                        <thead class="thead-primary">
+                            <tr class="text-center">
+                                <th>&nbsp;</th>
+                                <th>&nbsp;</th>
+                                <th class="bg-primary heading">Giá mỗi giờ</th>
+                                <th class="bg-dark heading">Giá mỗi ngày</th>
+                                <th class="bg-black heading">Thuê dài hạn (Tháng)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @* Mock data: Sau này bạn sẽ dùng @foreach từ Database *@
+                            @{
+                                var carPrices = new[] {
+                                    new { Name = "Mercedes Grand Sedan", Image = "car-1.jpg", Hourly = "150.000", Daily = "1.200.000", Monthly = "25.000.000" },
+                                    new { Name = "Range Rover Sport", Image = "car-2.jpg", Hourly = "250.000", Daily = "2.500.000", Monthly = "45.000.000" },
+                                    new { Name = "Toyota Camry", Image = "car-3.jpg", Hourly = "100.000", Daily = "900.000", Monthly = "18.000.000" },
+                                    new { Name = "Hyundai Santafe", Image = "car-4.jpg", Hourly = "120.000", Daily = "1.100.000", Monthly = "22.000.000" },
+                                    new { Name = "VinFast Lux A2.0", Image = "car-5.jpg", Hourly = "110.000", Daily = "1.000.000", Monthly = "20.000.000" }
+                                };
+                            }
+
+                            @foreach (var car in carPrices)
+                            {
+                                <tr class="text-center">
+                                    <td class="car-image">
+                                        <div class="img" style="background-image:url('/images/@car.Image');"></div>
+                                    </td>
+                                    <td class="product-name">
+                                        <h3>@car.Name</h3>
+                                        <p class="mb-0 text-muted small">Mẫu xe đời mới, đầy đủ tiện nghi</p>
+                                    </td>
+                                    
+                                    <td class="price">
+                                        <p class="btn-custom"><a href="#">@car.Hourly VNĐ</a></p>
+                                        <div class="price-rate">
+                                            <h3>@car.Hourly <small>/giờ</small></h3>
+                                        </div>
+                                    </td>
+
+                                    <td class="price">
+                                        <p class="btn-custom"><a href="#">@car.Daily VNĐ</a></p>
+                                        <div class="price-rate">
+                                            <h3>@car.Daily <small>/ngày</small></h3>
+                                        </div>
+                                    </td>
+
+                                    <td class="price">
+                                        <p class="btn-custom"><a href="#">Liên hệ ngay</a></p>
+                                        <div class="price-rate">
+                                            <h3>@car.Monthly <small>/tháng</small></h3>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

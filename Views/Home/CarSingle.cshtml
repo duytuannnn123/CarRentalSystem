@@ -1,0 +1,149 @@
+@{
+    ViewData["Title"] = "Chi tiết xe";
+}
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('/images/bg_3.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span class="mr-2"><a asp-controller="Home" asp-action="Cars">Danh sách xe <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span>Chi tiết xe <i class="ion-ios-arrow-forward"></i></span>
+                </p>
+                <h1 class="mb-3 bread">Thông tin chi tiết xe</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-car-details">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div class="car-details">
+                    <div class="img rounded" style="background-image: url('/images/bg_1.jpg'); height: 500px;"></div>
+                    <div class="text text-center">
+                        <span class="subheading">Mercedes Benz</span>
+                        <h2>Mercedes Grand Sedan</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services">
+                    <div class="media-body py-md-4">
+                        <div class="d-flex mb-3 align-items-center">
+                            <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-dashboard"></span></div>
+                            <div class="text">
+                                <h3 class="heading mb-0 pl-3">Số km đã đi <span>40,000</span></h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services">
+                    <div class="media-body py-md-4">
+                        <div class="d-flex mb-3 align-items-center">
+                            <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-pistons"></span></div>
+                            <div class="text">
+                                <h3 class="heading mb-0 pl-3">Hộp số <span>Tự động</span></h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services">
+                    <div class="media-body py-md-4">
+                        <div class="d-flex mb-3 align-items-center">
+                            <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-car-seat"></span></div>
+                            <div class="text">
+                                <h3 class="heading mb-0 pl-3">Số chỗ <span>5 Ghế</span></h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services">
+                    <div class="media-body py-md-4">
+                        <div class="d-flex mb-3 align-items-center">
+                            <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-diesel"></span></div>
+                            <div class="text">
+                                <h3 class="heading mb-0 pl-3">Nhiên liệu <span>Xăng</span></h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 pills">
+                <div class="bd-example bd-example-tabs">
+                    <div class="d-flex justify-content-center">
+                        <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                            <li class="nav-item"><a class="nav-link active" id="pills-description-tab" data-toggle="pill" href="#pills-description" role="tab">Mô tả xe</a></li>
+                            <li class="nav-item"><a class="nav-link" id="pills-manufacturer-tab" data-toggle="pill" href="#pills-manufacturer" role="tab">Tiện nghi</a></li>
+                            <li class="nav-item"><a class="nav-link" id="pills-review-tab" data-toggle="pill" href="#pills-review" role="tab">Đánh giá</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" id="pills-tabContent">
+                        <div class="tab-pane fade show active" id="pills-description" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-7">
+                                    <p>Dòng xe Mercedes Benz đời mới với thiết kế sang trọng, nội thất bọc da cao cấp. Xe được bảo dưỡng định kỳ, đảm bảo vận hành êm ái trên mọi cung đường.</p>
+                                    <p>Phù hợp cho các chuyến công tác, gặp gỡ đối tác hoặc đưa đón sân bay Vinh một cách đẳng cấp nhất.</p>
+                                </div>
+                                <div class="col-md-5">
+                                    <form asp-controller="Home" asp-action="Checkout" method="get" class="request-form bg-primary ftco-animate py-4" style="margin-top: -100px;">
+                                        <h2 class="h5 mb-4">Đặt xe này ngay</h2>
+                                        
+                                        @* Giả định ID xe là 1 *@
+                                        <input type="hidden" name="carId" value="1" />
+
+                                        <div class="form-group">
+                                            <label class="label text-white">Họ và tên</label>
+                                            <input type="text" name="fullName" class="form-control" placeholder="Nhập tên của bạn" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="label text-white">Ngày nhận xe</label>
+                                            <input type="text" name="pickUpDate" class="form-control" id="book_pick_date" placeholder="Chọn ngày" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="label text-white">Địa điểm đón</label>
+                                            <input type="text" name="location" class="form-control" placeholder="Ví dụ: Sân bay Vinh">
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="submit" value="Tiến hành đặt xe" class="btn btn-secondary py-3 px-4 w-100">
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="pills-manufacturer" role="tabpanel">
+                            <ul class="features">
+                                <li class="check"><span class="ion-ios-checkmark-circle"></span>Điều hòa 2 vùng độc lập</li>
+                                <li class="check"><span class="ion-ios-checkmark-circle"></span>Kết nối Bluetooth/Wifi</li>
+                                <li class="check"><span class="ion-ios-checkmark-circle"></span>Hệ thống âm thanh vòm</li>
+                                <li class="check"><span class="ion-ios-checkmark-circle"></span>Camera 360 độ</li>
+                                <li class="check"><span class="ion-ios-checkmark-circle"></span>Ghế sưởi & massage</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-review" role="tabpanel">
+                            <p>Chưa có đánh giá nào cho mẫu xe này.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

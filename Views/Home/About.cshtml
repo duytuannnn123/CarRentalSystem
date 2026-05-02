@@ -1,0 +1,79 @@
+@{ {
+    ViewData["Title"] = "Giới thiệu về CarBook";
+}}
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('/images/bg_3.jpg');" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+      <div class="col-md-9 ftco-animate pb-5">
+        <p class="breadcrumbs"><span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span> <span>Giới thiệu <i class="ion-ios-arrow-forward"></i></span></p>
+        <h1 class="mb-3 bread">Về Chúng Tôi</h1>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ftco-section ftco-about">
+    <div class="container">
+        <div class="row no-gutters">
+            <div class="col-md-6 p-md-5 img img-2 d-flex justify-content-center align-items-center" style="background-image: url('/images/about.jpg');">
+            </div>
+            <div class="col-md-6 wrap-about ftco-animate">
+                <div class="heading-section py-md-5 ml-md-5">
+                    <span class="subheading">Về chúng tôi</span>
+                    <h2 class="mb-4">Chào mừng bạn đến với CarBook</h2>
+                    <p>CarBook tự hào là đơn vị hàng đầu tại Vinh cung cấp dịch vụ thuê xe tự lái và có lái với dàn xe đời mới, đa dạng chủng loại từ sedan sang trọng đến SUV mạnh mẽ.</p>
+                    <p>Chúng tôi luôn nỗ lực mang đến trải nghiệm di chuyển an toàn, tiện lợi và tiết kiệm nhất cho khách hàng. Với quy trình đặt xe đơn giản và đội ngũ hỗ trợ 24/7, hành trình của bạn sẽ trở nên tuyệt vời hơn bao giờ hết.</p>
+                    <p><a asp-controller="Home" asp-action="Cars" class="btn btn-primary py-3 px-4">Tìm kiếm xe ngay</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* Bổ sung phần thống kê con số biết nói *@
+<section class="ftco-section ftco-intro" style="background-image: url('/images/bg_3.jpg');">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row justify-content-end">
+            <div class="col-md-6 heading-section heading-section-white ftco-animate">
+                <h2 class="mb-3">Bạn muốn đồng hành cùng chúng tôi?</h2>
+                <p>Trở thành đối tác hoặc khách hàng thân thiết để nhận những ưu đãi đặc biệt hàng tháng.</p>
+                <a href="#" class="btn btn-primary btn-outline-primary ml-0 ml-md-2 py-3 px-4">Đăng ký ngay</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* Bổ sung phần đánh giá từ khách hàng *@
+<section class="ftco-section testimony-section bg-light">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-md-7 text-center heading-section ftco-animate">
+        <span class="subheading">Đánh giá</span>
+        <h2 class="mb-3">Khách hàng nói gì về chúng tôi</h2>
+      </div>
+    </div>
+    <div class="row ftco-animate">
+      <div class="col-md-12">
+        <div class="carousel-testimony owl-carousel ftco-owl">
+          @for (int i = 1; i <= 3; i++)
+          {
+              <div class="item">
+                <div class="testimony-wrap rounded text-center py-4 pb-5">
+                  <div class="user-img mb-2" style="background-image: url('/images/person_@(i).jpg')">
+                  </div>
+                  <div class="text pt-4">
+                    <p class="mb-4">Dịch vụ tuyệt vời, xe mới và sạch sẽ. Thủ tục nhận xe rất nhanh chóng tại Vinh.</p>
+                    <p class="name">Nguyễn Văn An</p>
+                    <span class="position">Khách hàng thân thiết</span>
+                  </div>
+                </div>
+              </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

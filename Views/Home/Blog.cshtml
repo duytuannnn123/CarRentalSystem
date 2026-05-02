@@ -1,0 +1,61 @@
+@{ {
+    ViewData["Title"] = "Blog Tin Tức";
+}}
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('/images/bg_3.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs"><span class="mr-2"><a href="/">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span> <span>Blog <i class="ion-ios-arrow-forward"></i></span></p>
+                <h1 class="mb-3 bread">Tin tức & Kinh nghiệm</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="row">
+                    @for (int i = 1; i <= 4; i++) {
+                        <div class="col-md-12 ftco-animate">
+                            <div class="blog-entry mt-5">
+                                <a href="#" class="block-20 img" style="background-image: url('/images/image_@(i).jpg');"></a>
+                                <div class="text pt-4">
+                                    <div class="meta mb-3">
+                                        <div><a href="#">29 Tháng 4, 2026</a></div>
+                                        <div><a href="#">Quản trị viên</a></div>
+                                        <div><a href="#" class="meta-chat"><span class="icon-chat"></span> 3</a></div>
+                                    </div>
+                                    <h3 class="heading"><a href="#">Tại sao nên thuê xe tự lái cho kỳ nghỉ gia đình?</a></h3>
+                                    <p>Thuê xe tự lái không chỉ giúp bạn làm chủ hành trình mà còn tiết kiệm chi phí đáng kể...</p>
+                                    <p><a href="#" class="btn btn-primary">Đọc thêm</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-md-4 sidebar ftco-animate">
+                <div class="sidebar-box">
+                    <form action="#" class="search-form">
+                        <div class="form-group">
+                            <span class="icon icon-search"></span>
+                            <input type="text" class="form-control" placeholder="Tìm kiếm...">
+                        </div>
+                    </form>
+                </div>
+                <div class="sidebar-box ftco-animate">
+                    <h3>Chuyên mục</h3>
+                    <ul class="categories">
+                        <li><a href="#">Kinh nghiệm lái xe <span>(12)</span></a></li>
+                        <li><a href="#">Ưu đãi thuê xe <span>(22)</span></a></li>
+                        <li><a href="#">Đánh giá xe <span>(37)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

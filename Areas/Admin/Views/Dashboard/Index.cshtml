@@ -1,0 +1,36 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Bảng điều khiển";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3 shadow border-0">
+            <div class="card-body text-center">
+                <h5 class="card-title text-uppercase small">Dàn xe hiện có</h5>
+                <p class="card-text display-4 fw-bold">@ViewBag.TotalCars</p>
+                <a asp-controller="Cars" asp-action="Index" class="text-white-50 small">Xem chi tiết <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3 shadow border-0">
+            <div class="card-body text-center">
+                <h5 class="card-title text-uppercase small">Tổng đơn đặt xe</h5>
+                <p class="card-text display-4 fw-bold">@ViewBag.TotalBookings</p>
+                <a asp-controller="Bookings" asp-action="Index" class="text-white-50 small">Quản lý đơn hàng <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3 shadow border-0">
+            <div class="card-body text-center">
+                <h5 class="card-title text-uppercase small">Yêu cầu mới</h5>
+                <p class="card-text display-4 fw-bold">@ViewBag.NewBookings</p>
+                <a asp-controller="Bookings" asp-action="Index" class="text-dark small">Kiểm tra ngay <i class="bi bi-exclamation-circle"></i></a>
+            </div>
+        </div>
+    </div>
+</div>

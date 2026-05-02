@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin CarBook</title>
+    
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-color: #01d28e; /* Màu xanh CarBook */
+            --sidebar-bg: #1a1a1a;
+            --text-gray: rgba(255,255,255,0.7);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            min-height: 100vh;
+            background-color: var(--sidebar-bg);
+            padding: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .sidebar-brand {
+            padding: 20px;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sidebar-brand span { color: var(--primary-color); }
+
+        .nav-link {
+            color: var(--text-gray);
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-link i { font-size: 1.2rem; margin-right: 15px; }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .nav-link.active {
+            color: white;
+            background-color: var(--primary-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 16.666667%; /* 2/12 của Bootstrap row */
+            padding: 0;
+        }
+
+        .header-top {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .content-padding {
+            padding: 30px;
+        }
+
+        /* Fix lỗi Razor hiểu nhầm  */
+        @@media (max-width: 768px) {
+            .sidebar { position: relative; min-height: auto; width: 100%; }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <nav class="col-md-2 sidebar">
+                <a class="sidebar-brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    CAR<span>BOOK</span>
+                </a>
+                <div class="nav flex-column mt-3">
+                    <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Dashboard" ? "active" : "")" 
+                       asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                    
+                    <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Cars" ? "active" : "")" 
+                       asp-area="Admin" asp-controller="Cars" asp-action="Index">
+                        <i class="bi bi-car-front-fill"></i> Quản lý xe
+                    </a>
+
+                    <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Bookings" ? "active" : "")" 
+                       asp-area="Admin" asp-controller="Bookings" asp-action="Index">
+                        <i class="bi bi-calendar-check"></i> Đơn đặt xe
+                    </a>
+
+                    <div class="mt-5 border-top border-secondary pt-3">
+                        <a class="nav-link text-warning" href="/">
+                            <i class="bi bi-box-arrow-left"></i> Quay lại Web
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="col-md-10 main-content">
+                <header class="header-top">
+                    <h5 class="m-0 fw-bold">@ViewData["Title"]</h5>
+                    <div class="user-info">
+                        <span class="badge bg-light text-dark p-2 border">
+                            <i class="bi bi-person-circle text-primary"></i> Admin System
+                        </span>
+                    </div>
+                </header>
+
+                <div class="content-padding">
+                    @RenderBody()
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
